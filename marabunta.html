@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dossier de descente</title>
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Pinyon+Script&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--nuit:#07173a;--bleu:#0d2a63;--or:#e3b95e;--bronze:#80570f;--rouge:#b01e2b;--encre:#0b1a3a;--metal:linear-gradient(100deg,#d3a24a,#f3d998 28%,#d9ab55 52%,#f0d28c 78%,#cf9d45);--titre:"Cinzel","Trajan Pro","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:var(--nuit);color:var(--encre);font:17px/1.55 "Source Sans 3","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3{font-family:var(--titre);font-weight:700;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(38px,6.2vw,84px);text-shadow:0 3px 0 #030b20}h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:34px}h3{font-size:22px}
+img,video{display:block;max-width:100%}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
+.nuit :focus-visible,nav :focus-visible{outline-color:#fff}
+.band{position:relative;padding:clamp(48px,6vw,88px) max(5vw,16px,calc((100vw - 1200px)/2));background:#fff}
+.nuit{color:#fff;background:var(--nuit)}.nuit h2{color:var(--or)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px);align-items:center;overflow:hidden;min-height:min(740px,88vh);background:linear-gradient(#050f2a,#0f2f70 62%,#2a62b8)}
+.ville{position:absolute;inset:auto 0 0;width:100%;height:78%}
+.sceau,#hero{position:relative}.sceau{width:100%;height:auto}
+.hero p{max-width:56ch;margin-top:22px;font-size:19px}.hero .ref{margin:0 0 12px;font-weight:700;color:var(--or)}
+.etiquette{display:inline-block;margin-top:22px;padding:7px 16px;background:var(--rouge);border:2px solid var(--or);font:700 20px/1.1 var(--titre)}
+.cles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 40px;padding-block:26px;background:var(--metal)}
+.cles dt{font-size:15px}.cles dd{font-weight:700;font-size:19px;line-height:1.3}
+
+nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;background:var(--nuit);color:#fff;padding:0 max(calc(5vw - 12px),4px,calc((100vw - 1200px)/2 - 12px))}
+nav a{flex:none;padding:13px 12px;font:700 16px/1.4 var(--titre);text-decoration:none}nav a:hover{color:var(--or)}nav a:focus-visible{outline-offset:-3px}
+
+.deux{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(44px,6vw,88px)}
+.lettre{position:relative;isolation:isolate}.lettre::before{content:"";position:absolute;z-index:-1;inset:0;background:url(logo.webp) center/min(100%,440px) no-repeat;opacity:.09}
+.lettre p{max-width:62ch;margin-bottom:16px}.lettre .de{font-weight:700;margin:0}
+.lettre .signe{margin:30px 0 6px;font:400 44px/1.1 "Pinyon Script","Segoe Script",cursive;color:#173f94}
+.faits li{position:relative;padding:0 0 26px 48px}
+.faits li::before,.unites li::before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;background:#c08a2c;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.faits li:not(:last-child)::after{content:"";position:absolute;left:13px;top:34px;bottom:6px;width:2px;background:#dcc18a}
+.faits b{display:block;font:700 20px/1.4 var(--titre)}
+
+.tete{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;margin-bottom:34px}.tete h2{margin:0}
+.filtres{display:flex;gap:8px;flex-wrap:wrap}
+.filtres button{min-height:46px;padding:0 18px;border:2px solid var(--or);background:none;font-weight:600;cursor:pointer}
+.filtres [aria-pressed=true]{background:var(--metal);color:var(--encre);font-weight:700}
+.preuves,.suspects{display:grid;gap:36px 28px}
+.preuves{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.suspects{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+button.postit{display:block;width:100%;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer}
+.cadre{display:grid;place-items:center;background:#030b20}
+.postit .cadre,.portrait{border:5px solid #d3a24a;border-color:#f0d28c #b98631 #a87424 #e0b765;outline:2px solid #a87424;outline-offset:3px}
+.postit .cadre{position:relative;aspect-ratio:16/10;overflow:hidden;margin:5px 5px 18px}
+.postit img,.postit video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.postit:hover .titre{text-decoration:underline;text-underline-offset:4px}
+.num,.lire{position:absolute;font-weight:700;font-size:16px;line-height:1.3;padding:5px 11px}
+.num{top:0;left:0;background:var(--metal);color:var(--encre)}.lire{right:0;bottom:0;background:var(--rouge);color:#fff}
+.titre{display:block;text-wrap:balance;font-weight:700;font-size:20px;line-height:1.25}.quand{display:block;font-size:16px;color:#c8d6f5;margin-top:4px}
+.absent{padding:24px;text-align:center;font-size:16px;color:#fff;overflow-wrap:anywhere}
+
+.tirage{padding:5px;margin-bottom:18px}
+.portrait{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;background:#8fb0e6}
+.alias{font-size:19px;color:var(--bronze);font-weight:600}.suspects .role{margin:4px 0 10px}
+.suspects dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.suspects dd{font-weight:700}.suspects .haut{color:var(--rouge)}
+
+.deroule li{display:grid;grid-template-columns:112px 1fr;gap:4px 20px;padding-bottom:26px}
+.deroule time{font:700 22px/1.12 var(--titre);color:var(--or)}.deroule h3{margin-bottom:4px}
+.unites li{padding:0 0 22px 44px;position:relative}.unites li::before{width:24px;height:24px;background:var(--or)}
+.unites b{display:block;font:700 19px/1.3 var(--titre)}
+footer.band{padding-block:60px 40px;font-size:16px;text-align:center}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:var(--metal)}
+
+dialog{width:min(1040px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:5px solid #d3a24a;border-color:#f0d28c #b98631 #a87424 #e0b765;background:#fff;color:var(--encre)}
+dialog::backdrop{background:rgb(3 9 26/.88)}
+dialog .cadre{min-height:160px}
+dialog .cadre img,dialog .cadre video{width:100%;max-height:66dvh;object-fit:contain}
+dialog iframe{display:block;width:100%;aspect-ratio:16/9;max-height:66dvh;border:0}
+dialog .cadre a{background:var(--metal);color:var(--encre);font-weight:700;text-decoration:none;padding:13px 22px;margin:48px 16px}
+dialog .cadre iframe+a{margin:12px 16px}dialog .cadre :focus-visible{outline-color:#fff}
+.fiche{padding:22px 24px 24px;display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:start}
+.fiche p{max-width:66ch}.fiche small{font-size:16px;display:block;margin:6px 0 10px}
+.fermer{min-height:46px;padding:0 22px;border:0;background:var(--bleu);color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:760px){.deux,.hero{grid-template-columns:minmax(0,1fr)}.hero{padding-block:36px 56px;gap:24px}.sceau{width:min(250px,70vw)}}
+@media(max-width:480px){dialog iframe{height:min(460px,60dvh);aspect-ratio:auto}.deroule li,.fiche{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.verrou{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:26px;padding:16px;overflow:hidden;color:#fff;text-align:center;cursor:pointer;animation:v-fin 1ms 3.6s forwards}
+.verrou::before,.verrou::after{content:"";position:absolute;z-index:-1;inset-block:0;width:50.1%;background:linear-gradient(#050f2a,#0f2f70)}
+.verrou::before{left:0;border-right:3px solid var(--or);animation:v-gauche .8s 2.75s cubic-bezier(.7,0,.2,1) forwards}
+.verrou::after{right:0;border-left:3px solid var(--or);animation:v-droite .8s 2.75s cubic-bezier(.7,0,.2,1) forwards}
+.verrou>*{animation:v-efface .25s 2.55s forwards}
+.lecteur{position:relative;width:226px;height:286px;padding:18px;background:#050f2a;border:3px solid var(--or);border-radius:10px}
+.lecteur svg{position:absolute;inset:18px;width:184px;height:244px;fill:none;stroke:#2f559f;stroke-width:4.5;stroke-linecap:round}
+.lecteur .lu{stroke:var(--or);animation:v-lu 1.9s linear both}
+.lecteur i{position:absolute;left:8px;right:8px;top:18px;height:3px;background:#fff3d0;box-shadow:0 0 14px 4px var(--or);animation:v-ligne 1.9s linear both,v-efface .2s 1.9s forwards}
+.verrou h2,.etat{padding:8px 20px;background:#050f2a;border-radius:6px}
+.verrou h2{margin:0;font-size:clamp(22px,4vw,30px)}
+.etat{display:grid;font-size:19px;font-weight:600}.etat span{grid-area:1/1}
+.etat span:first-child{animation:v-efface 1ms 1.95s forwards}.etat span:last-child{color:var(--or);animation:v-montre 1ms 1.95s both}
+@keyframes v-lu{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+@keyframes v-ligne{to{transform:translateY(244px)}}
+@keyframes v-efface{to{opacity:0}}@keyframes v-montre{from{opacity:0}}
+@keyframes v-gauche{to{transform:translateX(-101%)}}@keyframes v-droite{to{transform:translateX(101%)}}
+@keyframes v-fin{to{visibility:hidden}}
+@media print,(prefers-reduced-motion:reduce){.verrou{display:none}}
+</style>
+</head>
+<body>
+<!-- Déverrouillage simulé, en CSS : la page s'ouvre même si le script échoue. -->
+<div class="verrou" id="verrou" aria-hidden="true">
+  <h2 id="verrou-ref">Dossier confidentiel</h2>
+  <div class="lecteur"><svg viewBox="0 0 190 252"><defs><clipPath id="doigt"><ellipse cx="95" cy="126" rx="93" ry="124"/></clipPath><g id="empreinte" clip-path="url(#doigt)"><path stroke-dasharray="60 5 90 4" d="M90 250Q88 153.75 90 113.75C90 106.75 100 106.75 100 113.75Q102 163.75 99 250"/><path stroke-dasharray="38 4 70 5 40 3" d="M80.5 247Q78.5 155.575 80.5 115.575C80.5 95.275 109.5 95.275 109.5 115.575Q111.5 165.575 106.6 250"/><path stroke-dasharray="85 5 45 4" d="M71 244Q69 157.4 71 117.4C71 83.8 119 83.8 119 117.4Q121 167.4 114.2 250"/><path stroke-dasharray="30 4 55 5 80 4" d="M61.5 241Q59.5 159.225 61.5 119.225C61.5 72.32499999999999 128.5 72.32499999999999 128.5 119.225Q130.5 169.225 121.8 250"/><path stroke-dasharray="70 4 34 5" d="M52 238Q50 161.05 52 121.05C52 60.85 138 60.85 138 121.05Q140 171.05 129.4 250"/><path stroke-dasharray="48 5 96 4" d="M42.5 235Q40.5 162.875 42.5 122.875C42.5 49.375 147.5 49.375 147.5 122.875Q149.5 172.875 137 250"/><path stroke-dasharray="90 4 52 5 33 4" d="M33 232Q31 164.7 33 124.7C33 37.89999999999999 157 37.89999999999999 157 124.7Q159 174.7 144.6 250"/><path stroke-dasharray="64 5 41 4" d="M23.5 229Q21.5 166.525 23.5 126.525C23.5 26.424999999999997 166.5 26.424999999999997 166.5 126.525Q168.5 176.525 152.2 250"/><path stroke-dasharray="77 4 58 5" d="M14 226Q12 168.35 14 128.35C14 14.950000000000003 176 14.950000000000003 176 128.35Q178 178.35 159.8 250"/><path stroke-dasharray="44 4 88 5" d="M4.5 223Q2.5 170.175 4.5 130.175C4.5 3.4749999999999943 185.5 3.4749999999999943 185.5 130.175Q187.5 180.175 167.4 250"/></g></defs><use href="#empreinte"/></svg><svg class="lu" viewBox="0 0 190 252"><use href="#empreinte"/></svg><i></i></div>
+  <p class="etat"><span>Analyse de l'empreinte…</span><span>Identité confirmée, accès autorisé</span></p>
+</div>
+<header>
+  
+  <div class="band nuit hero">
+    <svg class="ville" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#1b4489" d="M-10 600V301h46V600zM45 600V194h94V600zM141 600V342h89V600zM235 600V287h86V600zM326 600V213h70V600zM402 600V311h98V600zM502 600V179h80V600zM588 600V339h101V600zM691 600V252h11v-26h8v-34h6v34h8v26H738V600zM742 600V255h78V600zM823 600V293h54V600zM880 600V349h83V600zM969 600V344h96V600zM1072 600V236h62V600zM1142 600V178h48V600zM1191 600V201h74V600zM1266 600V248h97V600zM1363 600V248h55V600zM1419 600V22h13v-26h9v-34h6v34h9v26H1474V600z"/><path fill="#f3cf7f" opacity=".6" d=""/><path fill="#0f2d66" d="M-10 600V296h67V600zM65 600V414h89V600zM160 600V339h53V600zM220 600V294h21v-26h15v-34h6v34h15v26H306V600zM315 600V350h96V600zM418 600V355h73V600zM498 600V446h80V600zM583 600V412h102V600zM690 600V284h49V600zM745 600V368h66V600zM820 600V302h79V600zM899 600V301h67V600zM974 600V283h79V600zM1056 600V336h72V600zM1136 600V361h14v-26h10v-34h6v34h10v26H1194V600zM1200 600V221h14v-26h10v-34h6v34h10v26H1256V600zM1261 600V353h65V600zM1332 600V357h84V600zM1421 600V353h76V600z"/><path fill="#f3cf7f" opacity=".6" d=""/><path fill="#07173a" d="M-10 600V539h77V600zM68 600V458h71V600zM145 600V461h49V600zM203 600V458h54V600zM262 600V488h81V600zM348 600V525h51V600zM405 600V447h88V600zM493 600V524h49V600zM542 600V438h73V600zM621 600V462h90V600zM715 600V502h18v-26h13v-34h6v34h13v26H788V600zM792 600V437h65V600zM862 600V435h75V600zM938 600V443h71V600zM1018 600V431h99V600zM1120 600V526h46V600zM1172 600V448h58V600zM1231 600V529h87V600zM1318 600V477h92V600zM1417 600V463h59V600z"/><path fill="#f3cf7f" opacity=".6" d="M112 508h4v7h-4zM112 559h4v7h-4zM153 494h4v7h-4zM153 528h4v7h-4zM235 542h4v7h-4zM223 576h4v7h-4zM330 504h4v7h-4zM282 521h4v7h-4zM282 555h4v7h-4zM306 555h4v7h-4zM270 572h4v7h-4zM368 558h4v7h-4zM437 463h4v7h-4zM461 497h4v7h-4zM461 565h4v7h-4zM598 454h4v7h-4zM586 471h4v7h-4zM574 522h4v7h-4zM598 522h4v7h-4zM689 478h4v7h-4zM629 495h4v7h-4zM641 529h4v7h-4zM723 518h4v7h-4zM723 552h4v7h-4zM812 521h4v7h-4zM800 572h4v7h-4zM918 468h4v7h-4zM906 485h4v7h-4zM906 519h4v7h-4zM870 570h4v7h-4zM970 510h4v7h-4zM994 527h4v7h-4zM1086 498h4v7h-4zM1098 515h4v7h-4zM1098 532h4v7h-4zM1086 549h4v7h-4zM1026 566h4v7h-4zM1038 566h4v7h-4zM1086 566h4v7h-4zM1152 576h4v7h-4zM1192 498h4v7h-4zM1216 549h4v7h-4zM1287 545h4v7h-4zM1299 545h4v7h-4zM1299 562h4v7h-4zM1263 579h4v7h-4zM1362 493h4v7h-4zM1386 493h4v7h-4zM1398 493h4v7h-4zM1350 527h4v7h-4zM1386 527h4v7h-4zM1374 544h4v7h-4zM1386 561h4v7h-4zM1398 561h4v7h-4zM1425 479h4v7h-4zM1437 513h4v7h-4z"/><g transform="translate(1330 350) scale(1)"><path fill="none" stroke="#040d24" stroke-width="9" d="M0 0q8 110 0 260"/><path fill="#040d24" d="M0 6C-30-40-72-34-92 4-62-16-34-14 0 6zM0 6C30-40 72-34 92 4 62-16 34-14 0 6zM0 6c-46-14-76 14-78 58C-60 30-34 16 0 6zM0 6c46-14 76 14 78 58C60 30 34 16 0 6zM0 6c-16-44-42-62-66-56C-38-40-18-26 0 6zM0 6c16-44 42-62 66-56C38-40 18-26 0 6z"/></g><g transform="translate(1250 410) scale(0.8)"><path fill="none" stroke="#040d24" stroke-width="9" d="M0 0q8 110 0 260"/><path fill="#040d24" d="M0 6C-30-40-72-34-92 4-62-16-34-14 0 6zM0 6C30-40 72-34 92 4 62-16 34-14 0 6zM0 6c-46-14-76 14-78 58C-60 30-34 16 0 6zM0 6c46-14 76 14 78 58C60 30 34 16 0 6zM0 6c-16-44-42-62-66-56C-38-40-18-26 0 6zM0 6c16-44 42-62 66-56C38-40 18-26 0 6z"/></g><g transform="translate(60 400) scale(0.85)"><path fill="none" stroke="#040d24" stroke-width="9" d="M0 0q8 110 0 260"/><path fill="#040d24" d="M0 6C-30-40-72-34-92 4-62-16-34-14 0 6zM0 6C30-40 72-34 92 4 62-16 34-14 0 6zM0 6c-46-14-76 14-78 58C-60 30-34 16 0 6zM0 6c46-14 76 14 78 58C60 30 34 16 0 6zM0 6c-16-44-42-62-66-56C-38-40-18-26 0 6zM0 6c16-44 42-62 66-56C38-40 18-26 0 6z"/></g></svg>
+    <img class="sceau" src="logo.webp" width="720" height="709" alt="Sceau du Gouvernement de Los Santos">
+    <div id="hero"></div>
+  </div>
+  <dl class="band cles" id="cles"></dl>
+</header>
+<nav aria-label="Sections du dossier"><a href="index.html">Bureau</a><a href="#ordre">Ordre</a><a href="#preuves">Preuves</a><a href="#suspects">Suspects</a><a href="#operation">Opération</a></nav>
+<main>
+  <section class="band deux" id="ordre">
+    <div class="lettre"><h2>Ordre du Gouvernement</h2><div id="lettre"></div></div>
+    <div><h2>Faits établis</h2><ol class="faits" id="faits"></ol></div>
+  </section>
+  <section class="band nuit" id="preuves">
+    <div class="tete"><h2>Preuves photos et vidéos</h2>
+      <div class="filtres" id="filtres"><button aria-pressed="true" data-t="">Toutes</button><button aria-pressed="false" data-t="photo">Photos</button><button aria-pressed="false" data-t="video">Vidéos</button></div></div>
+    <ul class="preuves" id="liste"></ul>
+  </section>
+  <section class="band" id="suspects"><h2>Personnes visées</h2><ul class="suspects" id="visages"></ul></section>
+  <section class="band nuit deux" id="operation">
+    <div><h2>Déroulé de la descente</h2><ol class="deroule" id="deroule"></ol></div>
+    <div><h2>Unités engagées</h2><ul class="unites" id="unites"></ul></div>
+  </section>
+</main>
+<footer class="band nuit" id="pied"></footer>
+
+<dialog id="visionneuse" aria-labelledby="v-titre"><div class="cadre" id="v-media"></div>
+  <div class="fiche"><div><h3 id="v-titre"></h3><small id="v-info"></small><p id="v-desc"></p></div><button class="fermer" id="fermer" autofocus>Fermer</button></div></dialog>
+
+<script src="dossier.js"></script>
+<script>
+{
+const D = DOSSIER, $ = id => document.getElementById(id);
+const e = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const enLigne = p => /^https?:/.test(p.fichier) && !/\.(mp4|webm)(\?|$)/i.test(p.fichier);
+// Medal n'autorise que /clip/ (pas les liens de partage /clips/), et jamais depuis un fichier ouvert par double-clic.
+const medal = p => location.protocol !== 'file:' && /^https?:\/\/(www\.)?medal\.tv\/(.+\/)?clips?\//i.test(p.fichier) && p.fichier.replace(/\/clips\//i, '/clip/');
+const rendre = (id, liste, f) => $(id).innerHTML = liste.map(f).join('');
+
+// Un fichier mal nommé affiche son chemin au lieu d'une case vide.
+document.addEventListener('error', ev => {
+  if (!ev.target.matches?.('img,video')) return;
+  const s = document.createElement('span');
+  s.className = 'absent';
+  s.textContent = 'Fichier introuvable : ' + ev.target.getAttribute('src');
+  ev.target.replaceWith(s);
+}, true);
+
+const verrou = $('verrou');
+$('verrou-ref').textContent = 'Dossier ' + D.reference;
+verrou.onanimationend = ev => { if (ev.animationName === 'v-fin') verrou.remove(); };
+verrou.onclick = () => verrou.remove(); // clic ou touche : passer l'animation
+addEventListener('keydown', () => verrou.remove(), { once: true });
+
+document.title = D.operation;
+$('hero').innerHTML = `<p class="ref">Dossier ${e(D.reference)}</p><h1>${e(D.operation)}</h1><span class="etiquette">${e(D.classification)}</span><p>${e(D.resume)}</p>`;
+rendre('cles', [['Date de la descente', D.date], ['Lieu', D.lieu], ['Service chargé', D.service]], ([t, v]) => `<div><dt>${t}</dt><dd>${e(v)}</dd></div>`);
+$('lettre').innerHTML = `<p class="de">${e(D.ordre.emetteur)}</p><p class="pour">${e(D.ordre.destinataire)}<br>${e(D.ordre.date)}</p>${D.ordre.texte.map(t => `<p>${e(t)}</p>`).join('')}<p class="signe" aria-hidden="true">${e(D.ordre.signataire)}</p><p>${e(D.ordre.signataire)}, ${e(D.ordre.fonction)}</p>`;
+rendre('faits', D.faits, f => `<li><div class="postit"><b>${e(f.date)}</b>${e(f.texte)}</div></li>`);
+rendre('liste', D.preuves, (p, i) => `<li data-t="${e(p.type)}"><button class="postit" data-i="${i}"><span class="cadre">${
+  p.type === 'photo' ? `<img src="${e(p.fichier)}" alt="">` : p.vignette ? `<img src="${e(p.vignette)}" alt="">` : enLigne(p) ? '<span class="absent">Vidéo en ligne</span>' : `<video src="${e(p.fichier)}#t=1" preload="metadata" muted playsinline></video>`
+  }<span class="num">${e(p.numero)}</span>${p.type === 'video' ? '<span class="lire">Vidéo</span>' : ''}</span><span class="titre">${e(p.titre)}</span><span class="quand">${e(p.date)}</span></button></li>`);
+rendre('visages', D.suspects, s => `<li><div class="tirage">${s.photo ? `<img class="portrait" src="${e(s.photo)}" alt="Photo de ${e(s.nom)}">`
+  : '<svg class="portrait" viewBox="0 0 250 200" role="img" aria-label="Pas de photo"><path stroke="#b9d0f5" stroke-width="2" d="M0 40h250M0 80h250M0 120h250M0 160h250"/><path fill="#07173a" d="M125 34c25 0 39 18 39 43 0 20-8 36-20 44v14c30 6 56 18 62 65H44c6-47 32-59 62-65v-14c-12-8-20-24-20-44 0-25 14-43 39-43z"/></svg>'
+  }</div><h3>${e(s.nom)}</h3>${s.alias ? `<p class="alias">« ${e(s.alias)} »</p>` : ''}<p class="role">${e(s.role)}</p><dl><dt>Motif</dt><dd>${e(s.motif)}</dd><dt>Danger</dt><dd${s.danger === 'Élevé' ? ' class="haut"' : ''}>${e(s.danger)}</dd></dl></li>`);
+rendre('deroule', D.deroule, d => `<li><time>${e(d.heure)}</time><div><h3>${e(d.titre)}</h3><p>${e(d.texte)}</p></div></li>`);
+rendre('unites', D.unites, u => `<li><b>${e(u.nom)}</b>${e(u.mission)}</li>`);
+$('pied').textContent = D.mention;
+
+$('filtres').onclick = ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  for (const x of $('filtres').children) x.setAttribute('aria-pressed', x === b);
+  for (const li of $('liste').children) li.hidden = b.dataset.t !== '' && li.dataset.t !== b.dataset.t;
+};
+$('liste').onclick = ev => {
+  const b = ev.target.closest('.postit');
+  if (!b) return;
+  const p = D.preuves[b.dataset.i], src = e(p.fichier);
+  $('v-media').innerHTML = p.type === 'photo' ? `<img src="${src}" alt="${e(p.titre)}">`
+    : medal(p) ? `<iframe src="${e(medal(p))}" title="${e(p.titre)}" allow="autoplay; fullscreen" allowfullscreen></iframe><a href="${src}" target="_blank" rel="noopener">Ouvrir sur Medal</a>`
+    : enLigne(p) ? `<a href="${src}" target="_blank" rel="noopener">Ouvrir la vidéo</a>` : `<video src="${src}" controls autoplay playsinline></video>`;
+  $('v-titre').textContent = `${p.numero} : ${p.titre}`;
+  $('v-info').textContent = `${p.date}. Source : ${p.source}`;
+  $('v-desc').textContent = p.description;
+  $('visionneuse').showModal();
+};
+const fermer = () => { $('v-media').replaceChildren(); $('visionneuse').close(); }; // coupe la vidéo tout de suite
+$('fermer').onclick = fermer;
+$('visionneuse').onclick = ev => { if (ev.target === $('visionneuse')) fermer(); };
+$('visionneuse').oncancel = () => $('v-media').replaceChildren(); // touche Échap
+}
+</script>
+</body>
+</html>

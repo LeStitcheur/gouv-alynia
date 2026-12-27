@@ -28,7 +28,7 @@ jobs:
           node <<'JS'
           const fs = require('fs');
           const D = new Function(fs.readFileSync('dossier.js', 'utf8') + '\nreturn DOSSIER')();
-          const fichiers = ['index.html', 'logo.webp', ...D.preuves.flatMap(p => [p.fichier, p.vignette]), ...D.suspects.map(s => s.photo)];
+          const fichiers = ['index.html', 'marabunta.html', 'logo.webp', ...D.preuves.flatMap(p => [p.fichier, p.vignette]), ...D.suspects.map(s => s.photo)];
           const absents = fichiers.filter(f => f && !/^https?:/.test(f) && !fs.existsSync(f));
           if (absents.length) { console.error('::error::Fichiers introuvables (majuscules comprises) : ' + absents.join(', ')); process.exit(1); }
           console.log(D.preuves.length + ' preuves, tous les fichiers sont présents.');
