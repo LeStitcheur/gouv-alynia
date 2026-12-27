@@ -187,7 +187,7 @@ const DOSSIER = {
   unites: [
     { nom: "SWAT", mission: "Entrée et sécurisation des lieux" },
     {
-      nom: "Patrouilles LSPD",
+      nom: "Patrouilles SASP",
       mission: "Bouclage d'Innocence Blvd et d'El Rancho Blvd",
     },
     { nom: "Division des enquêtes", mission: "Perquisition et scellés" },
