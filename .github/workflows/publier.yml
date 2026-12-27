@@ -1,0 +1,41 @@
+name: Publier le dossier
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      # Une virgule oubliée ou une image absente bloque la publication : l'ancienne version reste en ligne.
+      - name: Contrôler dossier.js et ses fichiers
+        run: |
+          node <<'JS'
+          const fs = require('fs');
+          const D = new Function(fs.readFileSync('dossier.js', 'utf8') + '\nreturn DOSSIER')();
+          const fichiers = ['index.html', 'logo.webp', ...D.preuves.flatMap(p => [p.fichier, p.vignette]), ...D.suspects.map(s => s.photo)];
+          const absents = fichiers.filter(f => f && !/^https?:/.test(f) && !fs.existsSync(f));
+          if (absents.length) { console.error('::error::Fichiers introuvables (majuscules comprises) : ' + absents.join(', ')); process.exit(1); }
+          console.log(D.preuves.length + ' preuves, tous les fichiers sont présents.');
+          JS
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: site
+        uses: actions/deploy-pages@v5
