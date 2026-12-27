@@ -194,6 +194,5 @@ const DOSSIER = {
     { nom: "Secours (EMS)", mission: "En attente hors du périmètre" },
   ],
 
-  mention:
-    "Document fictif créé pour un jeu de rôle. Personnes, faits et preuves sont inventés.",
+  mention: "",
 };
