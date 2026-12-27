@@ -8,7 +8,7 @@
 //   il se lit dans le dossier une fois le site en ligne (en double-clic : un bouton vers Medal). Les autres liens (YouTube, Streamable) ouvrent un nouvel onglet.
 
 const DOSSIER = {
-  operation: "Opération Marée Noire",
+  operation: "Opération Égide",
   resume: "Descente de police ordonnée par le Gouvernement de Los Santos contre le gang Marabunta, après l'attaque au couteau d'un agent de sécurité du Gouvernement et la tentative de meurtre d'un second agent.",
   reference: "GLS-2026-0417",
   classification: "Confidentiel",
