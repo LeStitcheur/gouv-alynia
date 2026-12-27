@@ -140,7 +140,7 @@ const DOSSIER = {
       role: "Chef présumé du Gang",
       motif: "Tentative de meurtre sur agent du gouvernement",
       danger: "Élevé",
-      photo: "",
+      photo: "preuves/rico-salvatore.webp",
     },
     {
       nom: "Lucia Salvatore",
@@ -148,7 +148,7 @@ const DOSSIER = {
       role: "Femme de Rico Salvatore",
       motif: "Participe aux crimes de son concubin",
       danger: "Modéré",
-      photo: "",
+      photo: "preuves/lucia-salvatore.webp",
     },
   ],
 
